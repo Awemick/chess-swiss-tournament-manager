@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <title>Pairings - Round {{ round_num }}</title>
+</head>
+<body>
+  <h1>Round {{ round_num }} Pairings</h1>
+  <form action="{{ url_for('submit_results') }}" method="post">
+    <ul>
+      {% for p1, p2 in pairs %}
+        <li>
+          <input type="hidden" name="p1_{{ loop.index0 }}" value="{{ p1.name }}">
+          {% if p2 %}
+            <input type="hidden" name="p2_{{ loop.index0 }}" value="{{ p2.name }}">
+            {{ p1.name }} vs {{ p2.name }}:
+            <select name="result_{{ loop.index0 }}">
+              <option value="1">{{ p1.name }} wins</option>
+              <option value="0">Draw</option>
+              <option value="-1">{{ p2.name }} wins</option>
+            </select>
+          {% else %}
+            {{ p1.name }} has a bye (1 point)
+            <input type="hidden" name="result_{{ loop.index0 }}" value="1">
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    <button type="submit">Submit Results</button>
+  </form>
+</body>
+</html>

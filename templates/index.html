@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+  <title>Swiss Tournament</title>
+</head>
+<body>
+  <h1>Swiss Tournament</h1>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul>
+        {% for category, msg in messages %}
+          <li style="color: {{ 'green' if category=='success' else 'red' }}">{{ msg }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <h2>Add Player</h2>
+  <form method="post">
+    <input name="name" placeholder="Player Name">
+    <button type="submit">Add</button>
+  </form>
+
+  <h2>Players</h2>
+  <ul>
+    {% for player in players %}
+      <li>{{ player.name }} — Score: {{ player.score }}</li>
+    {% endfor %}
+  </ul>
+
+  {% if players|length >= 2 %}
+    <a href="{{ url_for('pairings') }}">Create Pairings for Round {{ tournament.current_round + 1 }}</a>
+  {% else %}
+    <p><strong>At least 2 players are required to begin the tournament.</strong></p>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+  <title>Standings</title>
+</head>
+<body>
+  <h1>Standings after Round {{ tournament.current_round }}</h1>
+  <table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+      <th>Player</th>
+      <th>Score</th>
+      <th>Buchholz</th>
+    </tr>
+    {% for name, score, buch in standings %}
+      <tr>
+        <td>{{ name }}</td>
+        <td>{{ score }}</td>
+        <td>{{ buch }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+  <a href="{{ url_for('pairings') }}">Start Round {{ tournament.current_round + 1 }}</a><br>
+  <a href="{{ url_for('index') }}">Back to Player List</a>
+</body>
+</html>
